@@ -3,7 +3,7 @@ services:
     build:
       context: ./frontend
       args:
-        VITE_API_URL: http://localhost:3000/api
+        VITE_API_URL: /api
         VITE_RECAPTCHA_SITE_KEY: ${VITE_RECAPTCHA_SITE_KEY}
     container_name: clinica_CD_frontend
     ports:
