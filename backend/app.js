@@ -4,7 +4,18 @@ require("dotenv").config();
 
 const app = express();
 
-app.use(cors());
+// Configuración de CORS
+const allowedOrigins = [
+    "http://localhost:5173",
+    "http://clinica-bienestar.duckdns.org"
+];
+
+app.use(cors({
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(express.json());
 
 // Importamos rutas
@@ -22,8 +33,8 @@ app.use("/api/citas", citasRoutes);
 app.use("/api/estadisticas", estadisticasRoutes);
 
 // Ruta para comprobar que el servidor está vivo
-app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok' });
+app.get("/api/health", (req, res) => {
+    res.json({ status: "ok" });
 });
 
 const PORT = process.env.PORT || 3000;
