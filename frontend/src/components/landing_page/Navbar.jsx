@@ -6,7 +6,7 @@ function Navbar() {
       <div className="container">
         <nav className="navbar">
           <div className="logo">
-            <h2>Clínica del Bienestar</h2>
+            <h2>CLÍNICA DEL BIENESTAR</h2>
           </div>
 
           <ul className="nav-links">
