@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../styles/dashboard.css";
 
-// ── Importa tus componentes reales aquí cuando los tengas ──
+import Estadisticas from "./Estadisticas";
 import AgregarMedico from "./AgregarMedico";
 import AdministrarMedicos from "./AdministrarMedicos";
 import EliminarCitas from "./EliminarCitas";
@@ -14,7 +14,7 @@ function AdminDashboard() {
     const intervalo = setInterval(() => {
       const loginTime = localStorage.getItem("loginTime");
 
-      const tiempoMaximo = 30 * 60 * 1000; // 1 minuto
+      const tiempoMaximo = 30 * 60 * 1000;
 
       if (!loginTime || Date.now() - Number(loginTime) > tiempoMaximo) {
         localStorage.removeItem("email");
@@ -30,7 +30,7 @@ function AdminDashboard() {
   }, [navigate]);
 
   const [seccionActiva, setSeccionActiva] = useState(
-    localStorage.getItem("adminSeccion") || "agregar-medico"
+    localStorage.getItem("adminSeccion") || "estadisticas"
   );
 
   useEffect(() => {
@@ -39,6 +39,8 @@ function AdminDashboard() {
 
   const renderContenido = () => {
     switch (seccionActiva) {
+      case "estadisticas":
+        return <Estadisticas />;
       case "agregar-medico":
         return <AgregarMedico />;
       case "administrar-medicos":
@@ -46,11 +48,12 @@ function AdminDashboard() {
       case "eliminar-citas":
         return <EliminarCitas />;
       default:
-        return <AgregarMedico />;
+        return <Estadisticas />;
     }
   };
 
   const titulos = {
+    "estadisticas": "Estadísticas",
     "agregar-medico": "Agregar Médico",
     "administrar-medicos": "Administrar Médicos",
     "eliminar-citas": "Eliminar Citas",
@@ -68,6 +71,16 @@ function AdminDashboard() {
         <div className="sidebar">
           <nav className="mt-2">
             <ul className="nav nav-pills nav-sidebar flex-column">
+
+              <li className="nav-item">
+                <a
+                  href="#"
+                  className={`nav-link ${seccionActiva === "estadisticas" ? "active" : ""}`}
+                  onClick={(e) => { e.preventDefault(); setSeccionActiva("estadisticas"); }}
+                >
+                  <p>Estadísticas</p>
+                </a>
+              </li>
 
               <li className="nav-item">
                 <a

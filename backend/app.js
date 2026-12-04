@@ -12,18 +12,16 @@ const pacienteRoutes = require("./routes/pacienteRoutes");
 const authRoutes = require("./routes/authRoutes");
 const citasRoutes = require("./routes/citasRoutes");
 const medicosRoutes = require("./routes/medicosRoutes");
+const estadisticasRoutes = require("./routes/estadisticasRoutes");
 
 // Usamos rutas
 app.use("/api/medicos", medicosRoutes);
-
-// Usamos rutas
 app.use("/api/paciente", pacienteRoutes);
-
 app.use("/api", authRoutes);
-
 app.use("/api/citas", citasRoutes);
+app.use("/api/estadisticas", estadisticasRoutes);
 
-// backend/index.js (fragmento)
+// Ruta para comprobar que el servidor está vivo
 app.get('/api/health', (req, res) => {
     res.json({ status: 'ok' });
 });
