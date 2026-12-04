@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 
@@ -19,16 +20,24 @@ function Estadisticas() {
         if (data.ok) {
           setDatos(data);
         } else {
-          Swal.fire("Error", "No se pudieron cargar las estadísticas", "error");
+          void Swal.fire(
+            "Error",
+            "No se pudieron cargar las estadísticas",
+            "error"
+          );
         }
 
       } catch {
-        Swal.fire("Error", "No se pudo conectar al servidor", "error");
+        void Swal.fire(
+          "Error",
+          "No se pudo conectar al servidor",
+          "error"
+        );
       }
 
     };
 
-    cargarEstadisticas();
+    void cargarEstadisticas();
 
   }, []);
 
