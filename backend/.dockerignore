@@ -1,3 +1,20 @@
+# Excluir dependencias locales
 node_modules
+
+# Excluir archivos sensibles
 .env
+.env.*
+!.env.example
+
+# Excluir información de Git
 .git
+.gitignore
+
+# Excluir archivos temporales
+npm-debug.log
+coverage
+*.log
+
+# Excluir archivos del sistema
+.DS_Store
+Thumbs.db
